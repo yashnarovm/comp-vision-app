@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Object Detection</string>
+    <string name="camera_permission_required">Camera permission is required for object detection</string>
+    <string name="permission_denied">Permission denied</string>
+</resources>
+
+
+
+

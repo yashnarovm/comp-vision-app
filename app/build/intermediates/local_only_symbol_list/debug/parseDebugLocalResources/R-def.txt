@@ -1,0 +1,22 @@
+R_DEF: Internal format may change without notice
+local
+color black
+color detection_box
+color detection_text
+color purple_200
+color purple_500
+color purple_700
+color teal_200
+color teal_700
+color white
+id cameraPreview
+id infoText
+id objectCountText
+id overlay
+id progressBar
+id statusContainer
+layout activity_main
+string app_name
+string camera_permission_required
+string permission_denied
+style Theme.CompVisionApp
