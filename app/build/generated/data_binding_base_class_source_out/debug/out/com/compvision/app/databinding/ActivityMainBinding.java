@@ -15,6 +15,7 @@ import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.compvision.app.ObjectDetectionOverlay;
 import com.compvision.app.R;
+import com.google.android.material.card.MaterialCardView;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
@@ -33,6 +34,12 @@ public final class ActivityMainBinding implements ViewBinding {
   public final TextView objectCountText;
 
   @NonNull
+  public final MaterialCardView objectsCard;
+
+  @NonNull
+  public final TextView objectsLabelText;
+
+  @NonNull
   public final ObjectDetectionOverlay overlay;
 
   @NonNull
@@ -41,17 +48,29 @@ public final class ActivityMainBinding implements ViewBinding {
   @NonNull
   public final LinearLayout statusContainer;
 
+  @NonNull
+  public final TextView titleText;
+
+  @NonNull
+  public final LinearLayout topSection;
+
   private ActivityMainBinding(@NonNull ConstraintLayout rootView,
       @NonNull PreviewView cameraPreview, @NonNull TextView infoText,
-      @NonNull TextView objectCountText, @NonNull ObjectDetectionOverlay overlay,
-      @NonNull ProgressBar progressBar, @NonNull LinearLayout statusContainer) {
+      @NonNull TextView objectCountText, @NonNull MaterialCardView objectsCard,
+      @NonNull TextView objectsLabelText, @NonNull ObjectDetectionOverlay overlay,
+      @NonNull ProgressBar progressBar, @NonNull LinearLayout statusContainer,
+      @NonNull TextView titleText, @NonNull LinearLayout topSection) {
     this.rootView = rootView;
     this.cameraPreview = cameraPreview;
     this.infoText = infoText;
     this.objectCountText = objectCountText;
+    this.objectsCard = objectsCard;
+    this.objectsLabelText = objectsLabelText;
     this.overlay = overlay;
     this.progressBar = progressBar;
     this.statusContainer = statusContainer;
+    this.titleText = titleText;
+    this.topSection = topSection;
   }
 
   @Override
@@ -99,6 +118,18 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.objectsCard;
+      MaterialCardView objectsCard = ViewBindings.findChildViewById(rootView, id);
+      if (objectsCard == null) {
+        break missingId;
+      }
+
+      id = R.id.objectsLabelText;
+      TextView objectsLabelText = ViewBindings.findChildViewById(rootView, id);
+      if (objectsLabelText == null) {
+        break missingId;
+      }
+
       id = R.id.overlay;
       ObjectDetectionOverlay overlay = ViewBindings.findChildViewById(rootView, id);
       if (overlay == null) {
@@ -117,8 +148,21 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.titleText;
+      TextView titleText = ViewBindings.findChildViewById(rootView, id);
+      if (titleText == null) {
+        break missingId;
+      }
+
+      id = R.id.topSection;
+      LinearLayout topSection = ViewBindings.findChildViewById(rootView, id);
+      if (topSection == null) {
+        break missingId;
+      }
+
       return new ActivityMainBinding((ConstraintLayout) rootView, cameraPreview, infoText,
-          objectCountText, overlay, progressBar, statusContainer);
+          objectCountText, objectsCard, objectsLabelText, overlay, progressBar, statusContainer,
+          titleText, topSection);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

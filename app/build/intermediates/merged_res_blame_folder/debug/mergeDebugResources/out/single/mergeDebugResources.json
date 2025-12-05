@@ -2,5 +2,9 @@
     {
         "merged": "com.compvision.app-debug-36:/layout_activity_main.xml.flat",
         "source": "com.compvision.app-main-38:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.compvision.app-debug-36:/drawable_progress_bar_slim.xml.flat",
+        "source": "com.compvision.app-main-38:/drawable/progress_bar_slim.xml"
     }
 ]

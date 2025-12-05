@@ -91,6 +91,7 @@ class MainActivity : AppCompatActivity() {
     private fun updateStatus(message: String) {
         try {
             binding.infoText.text = message
+            binding.statusContainer.visibility = View.VISIBLE
             Log.d("MainActivity", "Status: $message")
         } catch (e: Exception) {
             Log.e("MainActivity", "Error updating status: ${e.message}", e)
@@ -100,6 +101,7 @@ class MainActivity : AppCompatActivity() {
     private fun hideStatus() {
         try {
             binding.statusContainer.visibility = View.GONE
+            binding.progressBar.visibility = View.GONE
             Log.d("MainActivity", "Status hidden")
         } catch (e: Exception) {
             Log.e("MainActivity", "Error hiding status: ${e.message}", e)
@@ -109,19 +111,16 @@ class MainActivity : AppCompatActivity() {
     private fun updateObjectCounts(counts: Map<String, Int>) {
         try {
             if (counts.isEmpty()) {
-                binding.objectCountText.text = "Объекты не обнаружены"
-                binding.objectCountText.visibility = View.VISIBLE
+                binding.objectCountText.text = "0"
+                binding.objectsCard.visibility = View.VISIBLE
             } else {
-                val totalCount = counts.values.sum()
                 val countText = buildString {
-                    append("Обнаружено объектов: $totalCount\n")
-                    append("\n")
                     counts.entries.sortedByDescending { it.value }.forEach { (className, count) ->
-                        append("• $className: $count\n")
+                        append("$className: $count\n")
                     }
                 }.trim()
                 binding.objectCountText.text = countText
-                binding.objectCountText.visibility = View.VISIBLE
+                binding.objectsCard.visibility = View.VISIBLE
             }
         } catch (e: Exception) {
             Log.e("MainActivity", "Error updating object counts: ${e.message}", e)
@@ -201,11 +200,9 @@ class MainActivity : AppCompatActivity() {
                 Log.d("MainActivity", "startCamera: Camera bound successfully")
                 updateStatus("Готово!")
                 
-                // Hide status after a short delay
+                // Hide status and progress bar after a short delay
                 binding.infoText.postDelayed({
                     hideStatus()
-                    // Show object count text after status is hidden
-                    binding.objectCountText.visibility = View.VISIBLE
                 }, 2000)
                 
             } catch (exc: Exception) {
