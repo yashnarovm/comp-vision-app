@@ -1355,6 +1355,10 @@ color background_floating_material_dark
 color background_floating_material_light
 color background_material_dark
 color background_material_light
+color background_primary
+color background_secondary
+color beige
+color beige_dark
 color black
 color bright_foreground_disabled_material_dark
 color bright_foreground_disabled_material_light
@@ -1420,6 +1424,8 @@ color foreground_material_dark
 color foreground_material_light
 color highlighted_text_material_dark
 color highlighted_text_material_light
+color light_brown
+color light_brown_dark
 color m3_appbar_overlay_color
 color m3_assist_chip_icon_tint_color
 color m3_assist_chip_stroke_color
@@ -2046,6 +2052,8 @@ color mtrl_textinput_focused_box_stroke_color
 color mtrl_textinput_hovered_box_stroke_color
 color notification_action_color_filter
 color notification_icon_bg_color
+color pastel_green
+color pastel_green_dark
 color primary_dark_material_dark
 color primary_dark_material_light
 color primary_material_dark
@@ -2063,6 +2071,11 @@ color secondary_text_default_material_dark
 color secondary_text_default_material_light
 color secondary_text_disabled_material_dark
 color secondary_text_disabled_material_light
+color shadow_dark
+color shadow_dark_strong
+color shadow_light
+color soft_blue
+color soft_blue_dark
 color switch_thumb_disabled_material_dark
 color switch_thumb_disabled_material_light
 color switch_thumb_material_dark
@@ -2071,6 +2084,9 @@ color switch_thumb_normal_material_dark
 color switch_thumb_normal_material_light
 color teal_200
 color teal_700
+color text_primary
+color text_secondary
+color text_white
 color tooltip_background_dark
 color tooltip_background_light
 color white
@@ -3054,6 +3070,12 @@ drawable notification_template_icon_bg
 drawable notification_template_icon_low_bg
 drawable notification_tile_bg
 drawable notify_panel_notification_icon_bg
+drawable soft_ui_camera_frame
+drawable soft_ui_panel
+drawable soft_ui_progress_bar
+drawable soft_ui_progress_container
+drawable soft_ui_statistics_cloud
+drawable soft_ui_title_panel
 drawable test_level_drawable
 drawable tooltip_frame_dark
 drawable tooltip_frame_light
@@ -3137,6 +3159,7 @@ id animateToEnd
 id animateToStart
 id antiClockwise
 id anticipate
+id appTitle
 id arc
 id asConfigured
 id async
@@ -3158,6 +3181,7 @@ id bounceStart
 id buttonPanel
 id cache_measures
 id callMeasure
+id cameraContainer
 id cameraPreview
 id cancel_button
 id carryVelocity
@@ -3287,6 +3311,7 @@ id included
 id indeterminate
 id info
 id infoText
+id infoTextLegacy
 id invisible
 id inward
 id italic
@@ -3381,6 +3406,8 @@ id north
 id notification_background
 id notification_main_column
 id notification_main_column_container
+id objectClassesContainer
+id objectCountNumber
 id objectCountText
 id off
 id on
@@ -3420,6 +3447,8 @@ id position
 id postLayout
 id pressed
 id progressBar
+id progressBarLegacy
+id progressContainer
 id progress_circular
 id progress_horizontal
 id radio
@@ -3489,6 +3518,8 @@ id startToEnd
 id startVertical
 id staticLayout
 id staticPostLayout
+id statisticsCloud
+id statisticsLabel
 id statusContainer
 id stop
 id stretch
@@ -3528,6 +3559,7 @@ id textinput_suffix_text
 id time
 id title
 id titleDividerNoCustom
+id titlePanel
 id title_template
 id toggle
 id top
@@ -3788,6 +3820,7 @@ string abc_shareactionprovider_share_with_application
 string abc_toolbar_collapse_description
 string androidx_startup
 string app_name
+string app_title
 string appbar_scrolling_view_behavior
 string bottom_sheet_behavior
 string bottomsheet_action_collapse
@@ -3814,6 +3847,7 @@ string fab_transformation_scrim_behavior
 string fab_transformation_sheet_behavior
 string hide_bottom_view_on_scroll_behavior
 string icon_content_description
+string initializing
 string item_view_role_description
 string m3_exceed_max_badge_text_suffix
 string m3_ref_typeface_brand_medium
@@ -3915,6 +3949,8 @@ string mtrl_switch_track_decoration_path
 string mtrl_switch_track_path
 string mtrl_timepicker_cancel
 string mtrl_timepicker_confirm
+string no_objects_detected
+string objects_around
 string password_toggle_content_description
 string path_password_eye
 string path_password_eye_mask_strike_through
@@ -4331,6 +4367,16 @@ style ShapeAppearanceOverlay_MaterialComponents_MaterialCalendar_Day
 style ShapeAppearanceOverlay_MaterialComponents_MaterialCalendar_Window_Fullscreen
 style ShapeAppearanceOverlay_MaterialComponents_MaterialCalendar_Year
 style ShapeAppearanceOverlay_MaterialComponents_TextInputLayout_FilledBox
+style SoftUICameraFrame
+style SoftUIObjectClass
+style SoftUIPanel
+style SoftUIProgressContainer
+style SoftUIStatisticLabel
+style SoftUIStatisticNumber
+style SoftUIStatisticsCloud
+style SoftUISubtitle
+style SoftUITitle
+style SoftUITitlePanel
 style TextAppearance_AppCompat
 style TextAppearance_AppCompat_Body1
 style TextAppearance_AppCompat_Body2

@@ -24,10 +24,25 @@ public final class ActivityMainBinding implements ViewBinding {
   private final ConstraintLayout rootView;
 
   @NonNull
+  public final TextView appTitle;
+
+  @NonNull
+  public final ConstraintLayout cameraContainer;
+
+  @NonNull
   public final PreviewView cameraPreview;
 
   @NonNull
   public final TextView infoText;
+
+  @NonNull
+  public final TextView infoTextLegacy;
+
+  @NonNull
+  public final LinearLayout objectClassesContainer;
+
+  @NonNull
+  public final TextView objectCountNumber;
 
   @NonNull
   public final TextView objectCountText;
@@ -39,19 +54,49 @@ public final class ActivityMainBinding implements ViewBinding {
   public final ProgressBar progressBar;
 
   @NonNull
+  public final ProgressBar progressBarLegacy;
+
+  @NonNull
+  public final LinearLayout progressContainer;
+
+  @NonNull
+  public final LinearLayout statisticsCloud;
+
+  @NonNull
+  public final TextView statisticsLabel;
+
+  @NonNull
   public final LinearLayout statusContainer;
 
-  private ActivityMainBinding(@NonNull ConstraintLayout rootView,
-      @NonNull PreviewView cameraPreview, @NonNull TextView infoText,
+  @NonNull
+  public final LinearLayout titlePanel;
+
+  private ActivityMainBinding(@NonNull ConstraintLayout rootView, @NonNull TextView appTitle,
+      @NonNull ConstraintLayout cameraContainer, @NonNull PreviewView cameraPreview,
+      @NonNull TextView infoText, @NonNull TextView infoTextLegacy,
+      @NonNull LinearLayout objectClassesContainer, @NonNull TextView objectCountNumber,
       @NonNull TextView objectCountText, @NonNull ObjectDetectionOverlay overlay,
-      @NonNull ProgressBar progressBar, @NonNull LinearLayout statusContainer) {
+      @NonNull ProgressBar progressBar, @NonNull ProgressBar progressBarLegacy,
+      @NonNull LinearLayout progressContainer, @NonNull LinearLayout statisticsCloud,
+      @NonNull TextView statisticsLabel, @NonNull LinearLayout statusContainer,
+      @NonNull LinearLayout titlePanel) {
     this.rootView = rootView;
+    this.appTitle = appTitle;
+    this.cameraContainer = cameraContainer;
     this.cameraPreview = cameraPreview;
     this.infoText = infoText;
+    this.infoTextLegacy = infoTextLegacy;
+    this.objectClassesContainer = objectClassesContainer;
+    this.objectCountNumber = objectCountNumber;
     this.objectCountText = objectCountText;
     this.overlay = overlay;
     this.progressBar = progressBar;
+    this.progressBarLegacy = progressBarLegacy;
+    this.progressContainer = progressContainer;
+    this.statisticsCloud = statisticsCloud;
+    this.statisticsLabel = statisticsLabel;
     this.statusContainer = statusContainer;
+    this.titlePanel = titlePanel;
   }
 
   @Override
@@ -81,6 +126,18 @@ public final class ActivityMainBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.appTitle;
+      TextView appTitle = ViewBindings.findChildViewById(rootView, id);
+      if (appTitle == null) {
+        break missingId;
+      }
+
+      id = R.id.cameraContainer;
+      ConstraintLayout cameraContainer = ViewBindings.findChildViewById(rootView, id);
+      if (cameraContainer == null) {
+        break missingId;
+      }
+
       id = R.id.cameraPreview;
       PreviewView cameraPreview = ViewBindings.findChildViewById(rootView, id);
       if (cameraPreview == null) {
@@ -90,6 +147,24 @@ public final class ActivityMainBinding implements ViewBinding {
       id = R.id.infoText;
       TextView infoText = ViewBindings.findChildViewById(rootView, id);
       if (infoText == null) {
+        break missingId;
+      }
+
+      id = R.id.infoTextLegacy;
+      TextView infoTextLegacy = ViewBindings.findChildViewById(rootView, id);
+      if (infoTextLegacy == null) {
+        break missingId;
+      }
+
+      id = R.id.objectClassesContainer;
+      LinearLayout objectClassesContainer = ViewBindings.findChildViewById(rootView, id);
+      if (objectClassesContainer == null) {
+        break missingId;
+      }
+
+      id = R.id.objectCountNumber;
+      TextView objectCountNumber = ViewBindings.findChildViewById(rootView, id);
+      if (objectCountNumber == null) {
         break missingId;
       }
 
@@ -111,14 +186,46 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.progressBarLegacy;
+      ProgressBar progressBarLegacy = ViewBindings.findChildViewById(rootView, id);
+      if (progressBarLegacy == null) {
+        break missingId;
+      }
+
+      id = R.id.progressContainer;
+      LinearLayout progressContainer = ViewBindings.findChildViewById(rootView, id);
+      if (progressContainer == null) {
+        break missingId;
+      }
+
+      id = R.id.statisticsCloud;
+      LinearLayout statisticsCloud = ViewBindings.findChildViewById(rootView, id);
+      if (statisticsCloud == null) {
+        break missingId;
+      }
+
+      id = R.id.statisticsLabel;
+      TextView statisticsLabel = ViewBindings.findChildViewById(rootView, id);
+      if (statisticsLabel == null) {
+        break missingId;
+      }
+
       id = R.id.statusContainer;
       LinearLayout statusContainer = ViewBindings.findChildViewById(rootView, id);
       if (statusContainer == null) {
         break missingId;
       }
 
-      return new ActivityMainBinding((ConstraintLayout) rootView, cameraPreview, infoText,
-          objectCountText, overlay, progressBar, statusContainer);
+      id = R.id.titlePanel;
+      LinearLayout titlePanel = ViewBindings.findChildViewById(rootView, id);
+      if (titlePanel == null) {
+        break missingId;
+      }
+
+      return new ActivityMainBinding((ConstraintLayout) rootView, appTitle, cameraContainer,
+          cameraPreview, infoText, infoTextLegacy, objectClassesContainer, objectCountNumber,
+          objectCountText, overlay, progressBar, progressBarLegacy, progressContainer,
+          statisticsCloud, statisticsLabel, statusContainer, titlePanel);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

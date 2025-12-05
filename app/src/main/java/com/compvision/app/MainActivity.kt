@@ -91,6 +91,7 @@ class MainActivity : AppCompatActivity() {
     private fun updateStatus(message: String) {
         try {
             binding.infoText.text = message
+            binding.progressContainer.visibility = View.VISIBLE
             Log.d("MainActivity", "Status: $message")
         } catch (e: Exception) {
             Log.e("MainActivity", "Error updating status: ${e.message}", e)
@@ -99,7 +100,7 @@ class MainActivity : AppCompatActivity() {
     
     private fun hideStatus() {
         try {
-            binding.statusContainer.visibility = View.GONE
+            binding.progressContainer.visibility = View.GONE
             Log.d("MainActivity", "Status hidden")
         } catch (e: Exception) {
             Log.e("MainActivity", "Error hiding status: ${e.message}", e)
@@ -109,19 +110,31 @@ class MainActivity : AppCompatActivity() {
     private fun updateObjectCounts(counts: Map<String, Int>) {
         try {
             if (counts.isEmpty()) {
-                binding.objectCountText.text = "Объекты не обнаружены"
-                binding.objectCountText.visibility = View.VISIBLE
+                binding.objectCountNumber.text = "0"
+                binding.objectClassesContainer.visibility = View.GONE
             } else {
                 val totalCount = counts.values.sum()
-                val countText = buildString {
-                    append("Обнаружено объектов: $totalCount\n")
-                    append("\n")
+                binding.objectCountNumber.text = totalCount.toString()
+                
+                // Update object classes
+                binding.objectClassesContainer.removeAllViews()
+                if (counts.isNotEmpty()) {
+                    binding.objectClassesContainer.visibility = View.VISIBLE
+                    
                     counts.entries.sortedByDescending { it.value }.forEach { (className, count) ->
-                        append("• $className: $count\n")
+                        val textView = android.widget.TextView(this).apply {
+                            text = "$className: $count"
+                            setTextAppearance(android.R.style.TextAppearance_Small)
+                            setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_secondary))
+                            textSize = 12f
+                            val padding = (4 * resources.displayMetrics.density).toInt()
+                            setPadding(0, padding, 0, padding)
+                        }
+                        binding.objectClassesContainer.addView(textView)
                     }
-                }.trim()
-                binding.objectCountText.text = countText
-                binding.objectCountText.visibility = View.VISIBLE
+                } else {
+                    binding.objectClassesContainer.visibility = View.GONE
+                }
             }
         } catch (e: Exception) {
             Log.e("MainActivity", "Error updating object counts: ${e.message}", e)
@@ -204,8 +217,6 @@ class MainActivity : AppCompatActivity() {
                 // Hide status after a short delay
                 binding.infoText.postDelayed({
                     hideStatus()
-                    // Show object count text after status is hidden
-                    binding.objectCountText.visibility = View.VISIBLE
                 }, 2000)
                 
             } catch (exc: Exception) {
