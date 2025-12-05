@@ -77,6 +77,7 @@ animator mtrl_fab_hide_motion_spec
 animator mtrl_fab_show_motion_spec
 animator mtrl_fab_transformation_sheet_collapse_spec
 animator mtrl_fab_transformation_sheet_expand_spec
+animator pulse_animation
 attr SharedValue
 attr SharedValueId
 attr actionBarDivider
@@ -1370,6 +1371,10 @@ color cardview_dark_background
 color cardview_light_background
 color cardview_shadow_end_color
 color cardview_shadow_start_color
+color cyberpunk_bg
+color cyberpunk_bg_dark
+color cyberpunk_bg_panel
+color cyberpunk_bg_panel_transparent
 color design_bottom_navigation_shadow_color
 color design_box_stroke_color
 color design_dark_default_color_background
@@ -1420,6 +1425,8 @@ color foreground_material_dark
 color foreground_material_light
 color highlighted_text_material_dark
 color highlighted_text_material_light
+color hud_corner
+color hud_line
 color m3_appbar_overlay_color
 color m3_assist_chip_icon_tint_color
 color m3_assist_chip_stroke_color
@@ -2044,6 +2051,16 @@ color mtrl_textinput_disabled_color
 color mtrl_textinput_filled_box_default_background_color
 color mtrl_textinput_focused_box_stroke_color
 color mtrl_textinput_hovered_box_stroke_color
+color neon_blue
+color neon_blue_bright
+color neon_blue_dim
+color neon_blue_glow
+color neon_cyan
+color neon_cyan_glow
+color neon_purple
+color neon_purple_bright
+color neon_purple_dim
+color neon_purple_glow
 color notification_action_color_filter
 color notification_icon_bg_color
 color primary_dark_material_dark
@@ -2958,11 +2975,13 @@ drawable btn_radio_off_mtrl
 drawable btn_radio_off_to_on_mtrl_animation
 drawable btn_radio_on_mtrl
 drawable btn_radio_on_to_off_mtrl_animation
+drawable camera_overlay_grid
 drawable design_fab_background
 drawable design_ic_visibility
 drawable design_ic_visibility_off
 drawable design_password_eye
 drawable design_snackbar_background
+drawable hud_corner_indicator
 drawable ic_arrow_back_black_24
 drawable ic_call_answer
 drawable ic_call_answer_low
@@ -3041,6 +3060,9 @@ drawable mtrl_switch_track
 drawable mtrl_switch_track_decoration
 drawable mtrl_tabs_default_indicator
 drawable navigation_empty_icon
+drawable neon_border
+drawable neon_panel_background
+drawable neon_progress_bar
 drawable notification_action_background
 drawable notification_bg
 drawable notification_bg_low
@@ -3158,6 +3180,7 @@ id bounceStart
 id buttonPanel
 id cache_measures
 id callMeasure
+id cameraOverlayGrid
 id cameraPreview
 id cancel_button
 id carryVelocity
@@ -3173,6 +3196,7 @@ id checkbox
 id checked
 id chronometer
 id circle_center
+id classCountsContainer
 id clear_text
 id clip_horizontal
 id clip_vertical
@@ -3189,6 +3213,10 @@ id contentPanel
 id contiguous
 id continuousVelocity
 id coordinator
+id cornerBottomLeft
+id cornerBottomRight
+id cornerTopLeft
+id cornerTopRight
 id cos
 id counterclockwise
 id cradle
@@ -3381,7 +3409,7 @@ id north
 id notification_background
 id notification_main_column
 id notification_main_column_container
-id objectCountText
+id objectCountPanel
 id off
 id on
 id onInterceptTouchReturnSwipe
@@ -3404,6 +3432,7 @@ id outward
 id overlay
 id overshoot
 id packed
+id panelTitle
 id parallax
 id parent
 id parentPanel
@@ -3528,10 +3557,13 @@ id textinput_suffix_text
 id time
 id title
 id titleDividerNoCustom
+id titleText
 id title_template
 id toggle
 id top
+id topHUDContainer
 id topPanel
+id totalCountText
 id touch_outside
 id transitionToEnd
 id transitionToStart
@@ -4218,6 +4250,12 @@ style Base_Widget_MaterialComponents_TextView
 style CardView
 style CardView_Dark
 style CardView_Light
+style HUDClassCount
+style HUDClassLabel
+style HUDLabel
+style HUDSubtitle
+style HUDTitle
+style HUDValue
 style MaterialAlertDialog_Material3
 style MaterialAlertDialog_Material3_Animation
 style MaterialAlertDialog_Material3_Body_Text
@@ -4238,6 +4276,7 @@ style MaterialAlertDialog_MaterialComponents_Title_Panel
 style MaterialAlertDialog_MaterialComponents_Title_Panel_CenterStacked
 style MaterialAlertDialog_MaterialComponents_Title_Text
 style MaterialAlertDialog_MaterialComponents_Title_Text_CenterStacked
+style NeonProgressBar
 style Platform_AppCompat
 style Platform_AppCompat_Light
 style Platform_MaterialComponents

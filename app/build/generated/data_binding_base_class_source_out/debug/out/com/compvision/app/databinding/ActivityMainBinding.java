@@ -4,6 +4,7 @@ package com.compvision.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -24,16 +25,37 @@ public final class ActivityMainBinding implements ViewBinding {
   private final ConstraintLayout rootView;
 
   @NonNull
+  public final ImageView cameraOverlayGrid;
+
+  @NonNull
   public final PreviewView cameraPreview;
+
+  @NonNull
+  public final LinearLayout classCountsContainer;
+
+  @NonNull
+  public final ImageView cornerBottomLeft;
+
+  @NonNull
+  public final ImageView cornerBottomRight;
+
+  @NonNull
+  public final ImageView cornerTopLeft;
+
+  @NonNull
+  public final ImageView cornerTopRight;
 
   @NonNull
   public final TextView infoText;
 
   @NonNull
-  public final TextView objectCountText;
+  public final LinearLayout objectCountPanel;
 
   @NonNull
   public final ObjectDetectionOverlay overlay;
+
+  @NonNull
+  public final TextView panelTitle;
 
   @NonNull
   public final ProgressBar progressBar;
@@ -41,17 +63,41 @@ public final class ActivityMainBinding implements ViewBinding {
   @NonNull
   public final LinearLayout statusContainer;
 
+  @NonNull
+  public final TextView titleText;
+
+  @NonNull
+  public final LinearLayout topHUDContainer;
+
+  @NonNull
+  public final TextView totalCountText;
+
   private ActivityMainBinding(@NonNull ConstraintLayout rootView,
-      @NonNull PreviewView cameraPreview, @NonNull TextView infoText,
-      @NonNull TextView objectCountText, @NonNull ObjectDetectionOverlay overlay,
-      @NonNull ProgressBar progressBar, @NonNull LinearLayout statusContainer) {
+      @NonNull ImageView cameraOverlayGrid, @NonNull PreviewView cameraPreview,
+      @NonNull LinearLayout classCountsContainer, @NonNull ImageView cornerBottomLeft,
+      @NonNull ImageView cornerBottomRight, @NonNull ImageView cornerTopLeft,
+      @NonNull ImageView cornerTopRight, @NonNull TextView infoText,
+      @NonNull LinearLayout objectCountPanel, @NonNull ObjectDetectionOverlay overlay,
+      @NonNull TextView panelTitle, @NonNull ProgressBar progressBar,
+      @NonNull LinearLayout statusContainer, @NonNull TextView titleText,
+      @NonNull LinearLayout topHUDContainer, @NonNull TextView totalCountText) {
     this.rootView = rootView;
+    this.cameraOverlayGrid = cameraOverlayGrid;
     this.cameraPreview = cameraPreview;
+    this.classCountsContainer = classCountsContainer;
+    this.cornerBottomLeft = cornerBottomLeft;
+    this.cornerBottomRight = cornerBottomRight;
+    this.cornerTopLeft = cornerTopLeft;
+    this.cornerTopRight = cornerTopRight;
     this.infoText = infoText;
-    this.objectCountText = objectCountText;
+    this.objectCountPanel = objectCountPanel;
     this.overlay = overlay;
+    this.panelTitle = panelTitle;
     this.progressBar = progressBar;
     this.statusContainer = statusContainer;
+    this.titleText = titleText;
+    this.topHUDContainer = topHUDContainer;
+    this.totalCountText = totalCountText;
   }
 
   @Override
@@ -81,9 +127,45 @@ public final class ActivityMainBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.cameraOverlayGrid;
+      ImageView cameraOverlayGrid = ViewBindings.findChildViewById(rootView, id);
+      if (cameraOverlayGrid == null) {
+        break missingId;
+      }
+
       id = R.id.cameraPreview;
       PreviewView cameraPreview = ViewBindings.findChildViewById(rootView, id);
       if (cameraPreview == null) {
+        break missingId;
+      }
+
+      id = R.id.classCountsContainer;
+      LinearLayout classCountsContainer = ViewBindings.findChildViewById(rootView, id);
+      if (classCountsContainer == null) {
+        break missingId;
+      }
+
+      id = R.id.cornerBottomLeft;
+      ImageView cornerBottomLeft = ViewBindings.findChildViewById(rootView, id);
+      if (cornerBottomLeft == null) {
+        break missingId;
+      }
+
+      id = R.id.cornerBottomRight;
+      ImageView cornerBottomRight = ViewBindings.findChildViewById(rootView, id);
+      if (cornerBottomRight == null) {
+        break missingId;
+      }
+
+      id = R.id.cornerTopLeft;
+      ImageView cornerTopLeft = ViewBindings.findChildViewById(rootView, id);
+      if (cornerTopLeft == null) {
+        break missingId;
+      }
+
+      id = R.id.cornerTopRight;
+      ImageView cornerTopRight = ViewBindings.findChildViewById(rootView, id);
+      if (cornerTopRight == null) {
         break missingId;
       }
 
@@ -93,15 +175,21 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.objectCountText;
-      TextView objectCountText = ViewBindings.findChildViewById(rootView, id);
-      if (objectCountText == null) {
+      id = R.id.objectCountPanel;
+      LinearLayout objectCountPanel = ViewBindings.findChildViewById(rootView, id);
+      if (objectCountPanel == null) {
         break missingId;
       }
 
       id = R.id.overlay;
       ObjectDetectionOverlay overlay = ViewBindings.findChildViewById(rootView, id);
       if (overlay == null) {
+        break missingId;
+      }
+
+      id = R.id.panelTitle;
+      TextView panelTitle = ViewBindings.findChildViewById(rootView, id);
+      if (panelTitle == null) {
         break missingId;
       }
 
@@ -117,8 +205,28 @@ public final class ActivityMainBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityMainBinding((ConstraintLayout) rootView, cameraPreview, infoText,
-          objectCountText, overlay, progressBar, statusContainer);
+      id = R.id.titleText;
+      TextView titleText = ViewBindings.findChildViewById(rootView, id);
+      if (titleText == null) {
+        break missingId;
+      }
+
+      id = R.id.topHUDContainer;
+      LinearLayout topHUDContainer = ViewBindings.findChildViewById(rootView, id);
+      if (topHUDContainer == null) {
+        break missingId;
+      }
+
+      id = R.id.totalCountText;
+      TextView totalCountText = ViewBindings.findChildViewById(rootView, id);
+      if (totalCountText == null) {
+        break missingId;
+      }
+
+      return new ActivityMainBinding((ConstraintLayout) rootView, cameraOverlayGrid, cameraPreview,
+          classCountsContainer, cornerBottomLeft, cornerBottomRight, cornerTopLeft, cornerTopRight,
+          infoText, objectCountPanel, overlay, panelTitle, progressBar, statusContainer, titleText,
+          topHUDContainer, totalCountText);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -2,5 +2,29 @@
     {
         "merged": "com.compvision.app-debug-36:/layout_activity_main.xml.flat",
         "source": "com.compvision.app-main-38:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.compvision.app-debug-36:/drawable_camera_overlay_grid.xml.flat",
+        "source": "com.compvision.app-main-38:/drawable/camera_overlay_grid.xml"
+    },
+    {
+        "merged": "com.compvision.app-debug-36:/animator_pulse_animation.xml.flat",
+        "source": "com.compvision.app-main-38:/animator/pulse_animation.xml"
+    },
+    {
+        "merged": "com.compvision.app-debug-36:/drawable_neon_progress_bar.xml.flat",
+        "source": "com.compvision.app-main-38:/drawable/neon_progress_bar.xml"
+    },
+    {
+        "merged": "com.compvision.app-debug-36:/drawable_neon_border.xml.flat",
+        "source": "com.compvision.app-main-38:/drawable/neon_border.xml"
+    },
+    {
+        "merged": "com.compvision.app-debug-36:/drawable_hud_corner_indicator.xml.flat",
+        "source": "com.compvision.app-main-38:/drawable/hud_corner_indicator.xml"
+    },
+    {
+        "merged": "com.compvision.app-debug-36:/drawable_neon_panel_background.xml.flat",
+        "source": "com.compvision.app-main-38:/drawable/neon_panel_background.xml"
     }
 ]

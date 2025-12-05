@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cyberpunk HUD Text Styles -->
+    <style name="HUDTitle">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/neon_blue</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:shadowColor">@color/neon_blue_glow</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">0</item>
+        <item name="android:shadowRadius">20</item>
+    </style>
+    
+    <style name="HUDSubtitle">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/neon_cyan</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="android:shadowColor">@color/neon_cyan_glow</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">0</item>
+        <item name="android:shadowRadius">10</item>
+    </style>
+    
+    <style name="HUDLabel">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/neon_blue</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+    
+    <style name="HUDValue">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textColor">@color/neon_cyan</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:shadowColor">@color/neon_cyan_glow</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">0</item>
+        <item name="android:shadowRadius">8</item>
+    </style>
+    
+    <style name="HUDClassLabel">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/neon_blue</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+    
+    <style name="HUDClassCount">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/neon_cyan</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+    
+    <!-- Progress Bar Style -->
+    <style name="NeonProgressBar">
+        <item name="android:progressDrawable">@drawable/neon_progress_bar</item>
+        <item name="android:minHeight">12dp</item>
+        <item name="android:maxHeight">12dp</item>
+    </style>
+</resources>
+

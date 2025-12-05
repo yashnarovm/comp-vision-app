@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Legacy colors -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -9,6 +10,28 @@
     <color name="white">#FFFFFFFF</color>
     <color name="detection_box">#FF00FF00</color>
     <color name="detection_text">#FFFFFFFF</color>
+    
+    <!-- Cyberpunk Neon Colors -->
+    <color name="neon_blue">#00FFFF</color>
+    <color name="neon_blue_bright">#00FFFF</color>
+    <color name="neon_blue_glow">#8000FFFF</color>
+    <color name="neon_blue_dim">#4000FFFF</color>
+    
+    <color name="neon_purple">#FF00FF</color>
+    <color name="neon_purple_bright">#FF00FF</color>
+    <color name="neon_purple_glow">#80FF00FF</color>
+    <color name="neon_purple_dim">#40FF00FF</color>
+    
+    <color name="neon_cyan">#00FFFF</color>
+    <color name="neon_cyan_glow">#8000FFFF</color>
+    
+    <color name="cyberpunk_bg">#0A0A0A</color>
+    <color name="cyberpunk_bg_dark">#050505</color>
+    <color name="cyberpunk_bg_panel">#1A1A1A</color>
+    <color name="cyberpunk_bg_panel_transparent">#CC1A1A1A</color>
+    
+    <color name="hud_line">#6000FFFF</color>
+    <color name="hud_corner">#00FFFF</color>
 </resources>
 
 

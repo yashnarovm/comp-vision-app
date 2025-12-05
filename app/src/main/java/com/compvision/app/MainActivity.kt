@@ -1,10 +1,15 @@
 package com.compvision.app
 
 import android.Manifest
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.animation.LinearInterpolator
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.camera.core.*
@@ -99,7 +104,9 @@ class MainActivity : AppCompatActivity() {
     
     private fun hideStatus() {
         try {
-            binding.statusContainer.visibility = View.GONE
+            binding.topHUDContainer.visibility = View.GONE
+            binding.progressBar.visibility = View.GONE
+            binding.infoText.visibility = View.GONE
             Log.d("MainActivity", "Status hidden")
         } catch (e: Exception) {
             Log.e("MainActivity", "Error hiding status: ${e.message}", e)
@@ -108,24 +115,86 @@ class MainActivity : AppCompatActivity() {
     
     private fun updateObjectCounts(counts: Map<String, Int>) {
         try {
+            val totalCount = counts.values.sum()
+            
+            // Update total count with pulsing animation
+            binding.totalCountText.text = totalCount.toString()
+            animatePulse(binding.totalCountText)
+            
+            // Clear and populate class counts
+            binding.classCountsContainer.removeAllViews()
+            
             if (counts.isEmpty()) {
-                binding.objectCountText.text = "Объекты не обнаружены"
-                binding.objectCountText.visibility = View.VISIBLE
+                binding.objectCountPanel.visibility = View.GONE
             } else {
-                val totalCount = counts.values.sum()
-                val countText = buildString {
-                    append("Обнаружено объектов: $totalCount\n")
-                    append("\n")
-                    counts.entries.sortedByDescending { it.value }.forEach { (className, count) ->
-                        append("• $className: $count\n")
+                binding.objectCountPanel.visibility = View.VISIBLE
+                
+                // Add class counts sorted by count (descending)
+                counts.entries.sortedByDescending { it.value }.forEach { (className, count) ->
+                    val classRow = LinearLayout(this).apply {
+                        orientation = LinearLayout.HORIZONTAL
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        ).apply {
+                            bottomMargin = dpToPx(6)
+                        }
                     }
-                }.trim()
-                binding.objectCountText.text = countText
-                binding.objectCountText.visibility = View.VISIBLE
+                    
+                    val classNameView = TextView(this).apply {
+                        text = className.uppercase() + ":"
+                        layoutParams = LinearLayout.LayoutParams(
+                            0,
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            1f
+                        )
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+                            setTextAppearance(R.style.HUDClassLabel)
+                        } else {
+                            @Suppress("DEPRECATION")
+                            setTextAppearance(this@MainActivity, R.style.HUDClassLabel)
+                        }
+                    }
+                    
+                    val classCountView = TextView(this).apply {
+                        text = count.toString()
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        )
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+                            setTextAppearance(R.style.HUDClassCount)
+                        } else {
+                            @Suppress("DEPRECATION")
+                            setTextAppearance(this@MainActivity, R.style.HUDClassCount)
+                        }
+                    }
+                    
+                    classRow.addView(classNameView)
+                    classRow.addView(classCountView)
+                    binding.classCountsContainer.addView(classRow)
+                    
+                    // Animate class count
+                    animatePulse(classCountView)
+                }
             }
         } catch (e: Exception) {
             Log.e("MainActivity", "Error updating object counts: ${e.message}", e)
         }
+    }
+    
+    private fun animatePulse(view: TextView) {
+        val animator = ObjectAnimator.ofFloat(view, "alpha", 0.5f, 1.0f).apply {
+            duration = 500
+            repeatCount = 1
+            repeatMode = ValueAnimator.REVERSE
+            interpolator = LinearInterpolator()
+        }
+        animator.start()
+    }
+    
+    private fun dpToPx(dp: Int): Int {
+        return (dp * resources.displayMetrics.density).toInt()
     }
 
     private fun allPermissionsGranted() = REQUIRED_PERMISSIONS.all {
@@ -204,8 +273,6 @@ class MainActivity : AppCompatActivity() {
                 // Hide status after a short delay
                 binding.infoText.postDelayed({
                     hideStatus()
-                    // Show object count text after status is hidden
-                    binding.objectCountText.visibility = View.VISIBLE
                 }, 2000)
                 
             } catch (exc: Exception) {

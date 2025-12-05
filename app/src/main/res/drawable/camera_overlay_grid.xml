@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="100dp"
+    android:height="100dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <!-- Grid lines -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/hud_line"
+        android:strokeWidth="0.5"
+        android:pathData="M 0,25 L 100,25 M 0,50 L 100,50 M 0,75 L 100,75 M 25,0 L 25,100 M 50,0 L 50,100 M 75,0 L 75,100" />
+    
+    <!-- Corner brackets -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/hud_corner"
+        android:strokeWidth="2"
+        android:pathData="M 5,5 L 5,20 L 20,20 M 5,5 L 20,5 L 20,20" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/hud_corner"
+        android:strokeWidth="2"
+        android:pathData="M 95,5 L 95,20 L 80,20 M 95,5 L 80,5 L 80,20" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/hud_corner"
+        android:strokeWidth="2"
+        android:pathData="M 5,95 L 5,80 L 20,80 M 5,95 L 20,95 L 20,80" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="@color/hud_corner"
+        android:strokeWidth="2"
+        android:pathData="M 95,95 L 95,80 L 80,80 M 95,95 L 80,95 L 80,80" />
+</vector>
+
